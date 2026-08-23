@@ -6,78 +6,74 @@
     <title>Seif</title>
     
     <link rel="icon" type="image/png" href="https://github.com/seiftheman.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #0a0e27;
-            --surface: #141829;
-            --surface-2: #1a1f36;
-            --text: #e8eef7;
-            --text-muted: #9095ad;
-            --accent: #60a5fa;
-            --accent-light: #93c5fd;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --border: #334155;
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            line-height: 1.5;
-            font-size: 15px;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 3rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 640px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem;
+            max-width: 680px;
+            width: 100%;
         }
 
         header {
+            margin-bottom: 3rem;
             text-align: center;
-            margin-bottom: 3.5rem;
         }
 
-        .avatar {
+        .profile-preview {
             width: 100px;
             height: 100px;
             border-radius: 50%;
-            margin-bottom: 1.5rem;
             border: 2px solid var(--accent);
+            margin: 0 auto 1.5rem;
             display: block;
             object-fit: cover;
         }
 
         h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
         }
 
-        .subtitle {
-            color: var(--accent);
-            font-size: 0.875rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 1rem;
+        .location {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
         }
 
         .bio {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 1rem;
             line-height: 1.6;
-            max-width: 500px;
+            max-width: 600px;
             margin: 0 auto;
         }
 
@@ -86,50 +82,28 @@
         }
 
         h2 {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 600;
             margin-bottom: 1.5rem;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+            letter-spacing: -0.01em;
         }
 
-        .projects {
+        .project-list {
             display: flex;
             flex-direction: column;
             gap: 1.25rem;
         }
 
-        .project {
-            background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface) 100%);
-            border: 1px solid rgba(96, 165, 250, 0.1);
-            border-radius: 10px;
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
             padding: 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            transition: border-color 0.2s ease;
         }
 
-        .project:hover {
-            border-color: rgba(96, 165, 250, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .project::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .project:hover::before {
-            opacity: 1;
+        .project-card:hover {
+            border-color: var(--accent);
         }
 
         .project-header {
@@ -137,177 +111,176 @@
             justify-content: space-between;
             align-items: baseline;
             gap: 1rem;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
         }
 
         .project-title {
             font-size: 1.05rem;
             font-weight: 600;
-            color: var(--text);
+            color: var(--text-main);
         }
 
         .project-meta {
             color: var(--text-muted);
-            font-size: 0.8rem;
-            font-weight: 500;
+            font-size: 0.85rem;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .project-desc {
             color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.5;
+            font-size: 0.95rem;
             margin-bottom: 1rem;
+            line-height: 1.5;
         }
 
-        .project-actions {
+        .project-links {
             display: flex;
             gap: 0.75rem;
             flex-wrap: wrap;
         }
 
-        .action-link {
+        .project-link {
             color: var(--accent);
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 500;
-            padding: 0.4rem 0.8rem;
-            border: 1px solid rgba(96, 165, 250, 0.3);
-            border-radius: 5px;
-            transition: all 0.2s ease;
-            display: inline-block;
+            transition: color 0.2s ease;
         }
 
-        .action-link:hover {
-            background-color: rgba(96, 165, 250, 0.1);
-            border-color: var(--accent);
+        .project-link:hover {
+            color: var(--accent-hover);
         }
 
-        .contacts {
+        .social-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 1rem;
         }
 
-        .contact {
-            background: var(--surface);
-            border: 1px solid rgba(144, 149, 173, 0.2);
-            border-radius: 8px;
+        .social-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
             padding: 1rem;
             text-align: center;
             text-decoration: none;
-            color: var(--text);
-            transition: all 0.2s ease;
+            color: var(--text-main);
             font-size: 0.9rem;
+            font-weight: 500;
+            transition: border-color 0.2s ease;
         }
 
-        .contact:hover {
-            background: var(--surface-2);
+        .social-item:hover {
             border-color: var(--accent);
             color: var(--accent);
         }
 
-        .contact-label {
+        .social-label {
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: 600;
             margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
         }
     </style>
 </head>
 <body>
+
     <div class="container">
         <header>
-            <img src="https://github.com/seiftheman.png" alt="Seif" class="avatar">
+            <img class="profile-preview" src="https://github.com/seiftheman.png" alt="Seif">
             <h1>Seif</h1>
-            <div class="subtitle">Egypt</div>
-            <p class="bio">Building things on Discord and Slack. I enjoy API integrations, automation, and typography.</p>
+            <div class="location">Egypt</div>
+            <p class="bio">Developer focusing on Discord and Slack ecosystems, custom automation, API integrations, and typography.</p>
         </header>
 
-        <section>
+        <section id="projects">
             <h2>Projects</h2>
-            <div class="projects">
-                <div class="project">
+            <div class="project-list">
+                
+                <div class="project-card">
                     <div class="project-header">
                         <span class="project-title">ballsdex-packs</span>
                         <span class="project-meta">2024</span>
                     </div>
                     <p class="project-desc">Packs package for BallsDex.</p>
-                    <div class="project-actions">
-                        <a href="https://github.com/seiftheman/ballsdex-packs" class="action-link" target="_blank" rel="noopener">View on GitHub</a>
+                    <div class="project-links">
+                        <a href="https://github.com/seiftheman/ballsdex-packs" class="project-link" target="_blank" rel="noopener">GitHub</a>
                     </div>
                 </div>
 
-                <div class="project">
+                <div class="project-card">
                     <div class="project-header">
                         <span class="project-title">FontsDex</span>
                         <span class="project-meta">Active</span>
                     </div>
                     <p class="project-desc">Collect and trade fonts. A typographic take on the Ballsdex concept.</p>
-                    <div class="project-actions">
-                        <a href="https://discord.com/oauth2/authorize?client_id=1431697208763219999" class="action-link" target="_blank" rel="noopener">Add Bot</a>
-                        <a href="https://discord.gg/Sagg5CejWX" class="action-link" target="_blank" rel="noopener">Discord Server</a>
+                    <div class="project-links">
+                        <a href="https://discord.com/oauth2/authorize?client_id=1431697208763219999" class="project-link" target="_blank" rel="noopener">Add Bot</a>
+                        <a href="https://discord.gg/Sagg5CejWX" class="project-link" target="_blank" rel="noopener">Discord Server</a>
                     </div>
                 </div>
 
-                <div class="project">
+                <div class="project-card">
                     <div class="project-header">
                         <span class="project-title">Foreman</span>
-                        <span class="project-meta">Typeface</span>
+                        <span class="project-meta">WIP</span>
                     </div>
-                    <p class="project-desc">A handwritten sans-serif font in progress.</p>
+                    <p class="project-desc">A handwritten sans-serif typeface.</p>
                 </div>
 
-                <div class="project">
+                <div class="project-card">
                     <div class="project-header">
                         <span class="project-title">HCR2 Calculator</span>
-                        <span class="project-meta">Active</span>
+                        <span class="project-meta">Discord Bot</span>
                     </div>
-                    <p class="project-desc">Discord bot for Hill Climb Racing 2. Vehicle tuning, parts, and performance calculations.</p>
+                    <p class="project-desc">Vehicle tuning and performance calculations for Hill Climb Racing 2.</p>
                 </div>
 
-                <div class="project">
+                <div class="project-card">
                     <div class="project-header">
                         <span class="project-title">LEGO Helper</span>
                         <span class="project-meta">Private</span>
                     </div>
-                    <p class="project-desc">Custom Discord bot for community server management and automation.</p>
+                    <p class="project-desc">Discord bot for community server management and moderation.</p>
                 </div>
 
-                <div class="project">
+                <div class="project-card">
                     <div class="project-header">
                         <span class="project-title">Watson</span>
-                        <span class="project-meta">Slack</span>
+                        <span class="project-meta">Slack Bot</span>
                     </div>
-                    <p class="project-desc">Slack integration for workspace automation.</p>
+                    <p class="project-desc">Workspace automation for Slack.</p>
                 </div>
+
             </div>
         </section>
 
-        <section>
-            <h2>Connect</h2>
-            <div class="contacts">
-                <a href="https://github.com/seiftheman" class="contact" target="_blank" rel="noopener">
-                    <span class="contact-label">GitHub</span>
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="social-grid">
+                <a href="https://github.com/seiftheman" class="social-item" target="_blank" rel="noopener">
+                    <span class="social-label">GitHub</span>
                     seiftheman
                 </a>
-                <a href="https://discord.com/users/1029171830973530132" class="contact" target="_blank" rel="noopener">
-                    <span class="contact-label">Discord</span>
+                <a href="https://discord.com/users/1029171830973530132" class="social-item" target="_blank" rel="noopener">
+                    <span class="social-label">Discord</span>
                     seiftheman
                 </a>
-                <a href="https://reddit.com/user/Waste-Cicada-8184" class="contact" target="_blank" rel="noopener">
-                    <span class="contact-label">Reddit</span>
+                <a href="https://reddit.com/user/Waste-Cicada-8184" class="social-item" target="_blank" rel="noopener">
+                    <span class="social-label">Reddit</span>
                     Waste-Cicada-8184
                 </a>
-                <a href="mailto:seiftheman1@gmail.com" class="contact">
-                    <span class="contact-label">Email</span>
+                <a href="mailto:seiftheman1@gmail.com" class="social-item">
+                    <span class="social-label">Email</span>
                     seiftheman1
                 </a>
             </div>
         </section>
     </div>
+
 </body>
 </html>
